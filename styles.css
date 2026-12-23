@@ -206,3 +206,8 @@ button:hover{filter:brightness(1.06)}
 }
 .qibla-guidance{min-height:27px;margin:9px 0 2px;font-size:17px;font-weight:700;letter-spacing:.1px;color:#e3d5ae}
 .qibla-guidance.is-correct{color:#9bc7a5}
+
+
+/* Deenify v1.24 — Kaaba marker at the Qibla bearing */
+#page-qibla .qibla-kaaba-marker{position:absolute;inset:0;z-index:3;pointer-events:none;transform-origin:50% 50%;}
+#page-qibla .qibla-kaaba-marker svg{position:absolute;top:8px;left:50%;width:25px;height:27px;transform:translateX(-50%);filter:drop-shadow(0 1px 2px #0009);}

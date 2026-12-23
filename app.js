@@ -107,7 +107,7 @@ function updateCompass(){
  if(qiblaBearing==null)return;
  const dialRotation=smoothedHeading==null?0:-smoothedHeading;
  $("compass").style.transform=`rotate(${dialRotation}deg)`;
- $("needle").style.transform=`rotate(${qiblaBearing}deg)`;
+ $("needle").style.transform=`rotate(${qiblaBearing}deg)`;const kaabaMarker=$("qiblaKaabaMarker");if(kaabaMarker)kaabaMarker.style.transform=`rotate(${qiblaBearing}deg)`;
  const guidance=$("qiblaGuidance");
  if(!guidance)return;
  if(smoothedHeading==null){guidance.textContent="Waiting for compass signal…";return;}
