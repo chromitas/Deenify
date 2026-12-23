@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap');
+:root{--green:#102d24;--green2:#1d4637;--green3:#2b5946;--gold:#d8bd7c;--cream:#f6f3eb;--ink:#18251f;--muted:#78847d;--line:#e8e6de;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;padding-bottom:95px}.topbar{height:66px;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:5}.brand{font-weight:700;font-size:20px;letter-spacing:.2px;display:flex;align-items:center;gap:10px}.brand-mark{color:var(--gold);font-size:27px}.icon-btn{border:0;background:transparent;color:inherit;font-size:21px;padding:8px;cursor:pointer}.greeting{padding:27px 22px 20px}.eyebrow{font-size:10px;letter-spacing:1.8px;font-weight:700;color:var(--gold);margin:0 0 9px}.greeting .eyebrow{color:#8b967f}.greeting h1{font-family:'Playfair Display',Georgia,serif;font-size:31px;margin:0 0 6px;color:var(--green)}.muted{color:var(--muted)}.greeting p:last-child{margin:0;font-size:13px}.next-card{margin:0 18px;background:var(--green);color:#fff;padding:19px;border-radius:19px;box-shadow:0 10px 25px #102d2417}.card-topline{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:1.5px}.live-dot{width:7px;height:7px;background:#8db69a;border-radius:50%}.next-row{display:flex;justify-content:space-between;align-items:center;margin:13px 0 16px}.next-row h2{font:600 25px 'Playfair Display',Georgia,serif;margin:0 0 4px}.next-row p{margin:0;color:#c2d0c7;font-size:11px}.next-time{font-size:26px;font-weight:600;color:#fff}.progress-track{height:5px;background:#ffffff29;border-radius:10px;overflow:hidden}.progress-track>div{height:100%;width:0;background:var(--gold);border-radius:10px;transition:width .3s}.small{font-size:11px}.next-card .small{color:#c2d0c7;margin:10px 0 0}.section{padding:25px 18px 0}.section-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.section-heading h2{font:600 20px 'Playfair Display',Georgia,serif;color:var(--green);margin:0}.prayer-list{display:grid;gap:8px}.prayer-row{background:#fff;border:1px solid var(--line);border-radius:13px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}.prayer-name{font-weight:600;font-size:14px}.prayer-right{display:flex;align-items:center;gap:13px}.prayer-time{font-weight:600;font-size:14px;color:var(--green)}.prayer-row.current{border-color:#b99b59;background:#fffdf7}.prayer-row.done .prayer-name{text-decoration:line-through;color:#8a968f}.done-btn{border:1px solid #d9e1da;background:#f5f8f4;color:#476452;border-radius:20px;padding:6px 10px;font-size:10px;font-weight:700}.dua-card{margin:25px 18px 0;padding:20px;background:#fff;border:1px solid var(--line);border-radius:18px}.dua-card .card-topline{color:#9b8047}.dua-card .arabic{font-size:27px;line-height:1.9;text-align:center;color:var(--green);margin:16px 0}.dua-card .dua-transliteration{text-align:center;font-size:14px;line-height:1.6;color:#7b6842;font-style:italic;margin:0 0 13px}.dua-card h3{text-align:center;font:600 16px 'Playfair Display',Georgia,serif;margin:0 0 7px}.dua-card>.small{text-align:center}.dua-actions{display:flex;justify-content:center;gap:10px;margin-top:13px}.subtle-btn{border:1px solid var(--line);background:#faf9f5;border-radius:20px;padding:8px 13px;color:var(--green);font-size:11px}.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;padding:20px 18px 0}.tool-card{background:var(--green2);border:0;color:#fff;border-radius:16px;padding:17px;text-align:left;display:grid;gap:5px;cursor:pointer}.tool-icon{color:var(--gold);font-size:24px}.tool-card strong{font-size:14px}.tool-card small{color:#c3d1c8}.tracker-section{padding-top:24px}.tracker-section .progress-track{background:#e1e5df}.tracker-section .progress-track>div{background:var(--green3)}.tracker-section p{margin:9px 0}.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:6}.nav-item{border:0;background:transparent;color:#8a958e;display:grid;gap:3px;justify-items:center;min-width:54px}.nav-item span{font-size:21px}.nav-item small{font-size:10px}.nav-item.active{color:var(--green);font-weight:700}.overlay{position:fixed;inset:0;background:#091b14a8;z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:12px}.overlay.hidden{display:none}.sheet{width:min(100%,520px);max-height:90vh;overflow:auto;background:var(--cream);border-radius:22px 22px 16px 16px;padding:21px}.sheet.centered{text-align:center}.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.sheet-head h2{font:600 25px 'Playfair Display',Georgia,serif;color:var(--green);margin:0}.sheet-head .icon-btn{color:var(--green)}label{display:block;font-size:12px;font-weight:700;margin:14px 0 7px}input,select{width:100%;padding:12px;border:1px solid #dcded6;border-radius:10px;background:#fff;font:inherit;color:var(--ink);margin-top:7px}.time-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.time-fields label{margin:0;font-size:11px}.primary-btn,.secondary-btn{border-radius:11px;padding:13px 15px;font-weight:700;font-size:13px;cursor:pointer}.primary-btn{background:var(--green);color:#fff;border:0}.secondary-btn{background:#fff;border:1px solid var(--line);color:var(--green)}.full{width:100%;margin-top:10px}.tiny{font-size:10px;line-height:1.5}.sheet hr{border:0;border-top:1px solid var(--line);margin:18px 0}.counter{font-size:66px;font-weight:600;color:var(--green);margin:22px 0 0;font-variant-numeric:tabular-nums}.count-button{width:150px;height:150px;border-radius:50%;border:8px solid #d8c18b;background:var(--green);color:#fff;font-size:55px;margin:18px auto;box-shadow:0 8px 20px #102d2424}.counter-actions{display:flex;justify-content:center;gap:10px}.compass-wrap{display:grid;place-items:center;padding:15px}.compass{width:230px;height:230px;border:2px solid #d9d5c8;border-radius:50%;position:relative;background:repeating-conic-gradient(from 0deg,#e7e3d8 0deg 1deg,transparent 1deg 15deg);box-shadow:inset 0 0 0 12px #fff,inset 0 0 0 13px #e7e3d8}.compass span{position:absolute;font-weight:700;color:var(--green);font-size:13px}.north{top:18px;left:calc(50% - 4px)}.south{bottom:18px;left:calc(50% - 4px)}.east{right:20px;top:calc(50% - 7px)}.west{left:20px;top:calc(50% - 7px)}.needle{position:absolute;inset:48px;display:flex;justify-content:center;align-items:center;transform:rotate(0deg);transition:transform .25s}.needle i{position:absolute;top:0;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-bottom:62px solid #b44e42}.needle b{position:absolute;bottom:0;width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:62px solid #7d8d83}.kaaba-pointer{position:absolute;top:6px;left:calc(50% - 8px);color:#c39b48;font-size:17px}.install-steps{padding-left:22px;line-height:1.8;font-size:13px}.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#142d24;color:white;padding:11px 16px;border-radius:30px;font-size:12px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;white-space:nowrap}.toast.show{opacity:1}@media(min-width:650px){main{max-width:560px;margin:auto}.greeting{padding-top:35px}.bottom-nav{left:calc(50% - 280px);right:calc(50% - 280px);border-radius:18px 18px 0 0}}
+/* Dedicated page navigation */
+body{padding-bottom:100px}.app-main{max-width:620px;margin:0 auto;min-height:calc(100vh - 166px)}.page{display:none;min-height:calc(100vh - 166px);padding-bottom:28px}.page.active{display:block}.page-heading{padding:30px 22px 18px}.page-heading h1{font:600 31px 'Playfair Display',Georgia,serif;color:var(--green);margin:0 0 6px}.page-heading p:last-child{margin:0;font-size:13px}.page-heading .eyebrow{color:#8b967f}.home-links{display:grid;gap:10px;padding:22px 18px}.home-link{display:flex;align-items:center;gap:14px;width:100%;padding:15px;background:#fff;border:1px solid var(--line);border-radius:14px;text-align:left;color:var(--green);cursor:pointer}.home-link>span:first-child{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#edf1eb;color:#8b7545;font-size:22px}.home-link>span:nth-child(2){display:grid;gap:4px;flex:1}.home-link strong{font-size:13px}.home-link small{font-size:11px;color:var(--muted)}.home-link b{font-size:22px;color:#9a895f}.prayer-page-section{padding-top:2px}.page-note{margin:16px 22px 8px;font-size:11px;line-height:1.6;color:var(--muted)}.page-action{width:calc(100% - 44px);margin:8px 22px}.dua-page-card{margin:0 18px 24px;padding:22px}.dua-label{font-size:9px;letter-spacing:1.5px;font-weight:700;color:#9b8047;text-align:center;margin:18px 0 6px}.dua-page-card .dua-transliteration{margin:0 auto 4px;max-width:480px}.dua-page-card h3{line-height:1.6;margin:0 auto;max-width:480px}.tool-panel{margin:0 18px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.tool-panel.centered{text-align:center}.tool-panel select{max-width:420px}.tool-panel .counter{margin-top:25px}.tool-panel .compass-wrap{padding:12px 0 20px}.bottom-nav{justify-content:space-evenly;padding-left:2px;padding-right:2px}.nav-item{min-width:48px;flex:1}.nav-item small{font-size:9px}@media(min-width:650px){.bottom-nav{left:calc(50% - 310px);right:calc(50% - 310px)}.page-heading{padding-top:38px}}
+
+
+/* Smooth fade transition when switching between dedicated pages */
+.page.active{animation:deenifyPageFadeIn 850ms ease both}
+@keyframes deenifyPageFadeIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none}}
+
+/* Deenify v5: calm midnight theme and slower page transitions */
+:root{--green:#0b1715;--green2:#142722;--green3:#244438;--gold:#d5bd82;--cream:#0b1413;--ink:#e8eee9;--muted:#9aa9a1;--line:#293a34;--white:#14211e;color-scheme:dark}
+body{background:#0b1413;color:#e8eee9}
+.topbar{background:#08110f;border-bottom:1px solid #263831}
+.greeting h1,.page-heading h1,.section-heading h2{color:#e9eee8}
+.greeting .eyebrow,.page-heading .eyebrow{color:#b7a16d}
+.muted,.page-note{color:#9aa9a1}
+.next-card{background:linear-gradient(145deg,#18352b,#10231e);box-shadow:0 12px 30px #0005;border:1px solid #294238}
+.prayer-row,.dua-card,.tool-panel,.home-link{background:#14211e;border-color:#293a34;color:#e8eee9}
+.prayer-row.current{background:#28271e;border-color:#9b824e}
+.prayer-time,.home-link,.home-link b,.section-heading h2{color:#e3d5ae}
+.prayer-row.done .prayer-name{color:#899890}
+.done-btn{background:#1d3029;border-color:#385044;color:#c7d8cb}
+.dua-card .arabic{color:#f0e5c7}
+.dua-card .dua-transliteration{color:#d3bd87}
+.dua-card h3{color:#e8eee9}
+.dua-card>.small,.home-link small,.tool-card small{color:#aab8af}
+.subtle-btn,.secondary-btn{background:#1b2a25;border-color:#35483f;color:#e5d9b8}
+.home-link>span:first-child{background:#24382f;color:#d5bd82}
+.bottom-nav{background:#0d1916;border-color:#293a34}
+.nav-item{color:#8c9b93}
+.nav-item.active{color:#e0c98e}
+.overlay{background:#020807c9}
+.sheet{background:#14211e;color:#e8eee9;border:1px solid #34463e}
+.sheet-head h2,.sheet-head .icon-btn{color:#e8dfc5}
+input,select{background:#0c1714;border-color:#35483f;color:#e8eee9}
+.primary-btn{background:#c5ad72;color:#111a15}
+.counter{color:#eadcb7}
+.count-button{background:#17352a;border-color:#c5ad72}
+.compass{border-color:#52665a;background:repeating-conic-gradient(from 0deg,#53675b 0deg 1deg,transparent 1deg 15deg);box-shadow:inset 0 0 0 12px #14211e,inset 0 0 0 13px #53675b}
+.compass span{color:#e5d9b8}
+.toast{background:#e0c98e;color:#101a15}
+.tracker-section .progress-track{background:#293a34}
+.tracker-section .progress-track>div{background:#c5ad72}
+.page.active{animation:deenifyPageFadeIn 850ms ease both}
+@keyframes deenifyPageFadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none}}
+
+
+/* Deenify v6: midnight navy palette */
+:root{--green:#101b35;--green2:#182747;--green3:#263b65;--gold:#d5bd82;--cream:#0a1122;--ink:#e9edf7;--muted:#9ca9c2;--line:#273451;--white:#141f38}
+body{background:#0a1122;color:#e9edf7}
+.topbar{background:#080e1c;border-bottom:1px solid #263451}
+.greeting h1,.page-heading h1,.section-heading h2{color:#e8edfa}
+.greeting .eyebrow,.page-heading .eyebrow{color:#c0ad7b}
+.muted,.page-note{color:#9ca9c2}
+.next-card{background:linear-gradient(145deg,#1b2b4d,#101a32);border:1px solid #304365;box-shadow:0 12px 30px #0007}
+.prayer-row,.dua-card,.tool-panel,.home-link{background:#141f38;border-color:#293957;color:#e9edf7}
+.prayer-row.current{background:#282a36;border-color:#9b824e}
+.prayer-time,.home-link,.home-link b,.section-heading h2{color:#e3d5ae}
+.prayer-row.done .prayer-name{color:#929eb5}
+.done-btn{background:#1d2b49;border-color:#3b4e70;color:#d1dced}
+.dua-card .arabic{color:#f0e7cf}.dua-card .dua-transliteration{color:#d8c58f}.dua-card h3{color:#e9edf7}
+.dua-card>.small,.home-link small,.tool-card small{color:#aab7ce}
+.subtle-btn,.secondary-btn{background:#1b2945;border-color:#354867;color:#e5d9b8}
+.home-link>span:first-child{background:#243657;color:#d5bd82}
+.bottom-nav{background:#0b1428;border-color:#293957}
+.nav-item{color:#8e9cb8}.nav-item.active{color:#e0c98e}
+.overlay{background:#030817d9}.sheet{background:#141f38;color:#e9edf7;border:1px solid #344565}
+.sheet-head h2,.sheet-head .icon-btn{color:#e8dfc5}
+input,select{background:#0c152a;border-color:#354867;color:#e9edf7}
+.primary-btn{background:#c5ad72;color:#111827}.counter{color:#eadcb7}
+.count-button{background:#18294a;border-color:#c5ad72}
+.compass{border-color:#596b8c;background:repeating-conic-gradient(from 0deg,#526587 0deg 1deg,transparent 1deg 15deg);box-shadow:inset 0 0 0 12px #141f38,inset 0 0 0 13px #526587}
+.compass span{color:#e5d9b8}.toast{background:#e0c98e;color:#101a2b}
+.tracker-section .progress-track{background:#293957}.tracker-section .progress-track>div{background:#c5ad72}
+/* Welcome / loading screen */
+.loading-screen{position:fixed;inset:0;z-index:100;background:radial-gradient(ellipse at 50% 40%,#1c2e52 0%,#0a1122 68%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eef2fb;transition:opacity .55s ease,visibility .55s ease}
+.loading-screen.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.loading-brand{display:flex;align-items:center;gap:11px;font-size:30px;font-weight:700;letter-spacing:.4px}
+.loading-crescent{font-size:43px;color:#d5bd82}
+.loading-byline{margin-top:7px;font-size:13px;letter-spacing:1.5px;color:#b9c6df}
+.loading-dots{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:32px;height:22px}
+.loading-dots span{width:8px;height:8px;border-radius:50%;background:#d5bd82;animation:deenifyDotBounce .72s ease-in-out infinite alternate}
+.loading-dots span:nth-child(2){animation-delay:.16s}
+.loading-dots span:nth-child(3){animation-delay:.32s}
+.loading-screen p{font-size:12px;letter-spacing:1.2px;color:#aebbd2;margin-top:14px}
+@keyframes deenifyDotBounce{from{transform:translateY(5px);opacity:.55}to{transform:translateY(-7px);opacity:1}}
+@media(prefers-reduced-motion:reduce){.loading-screen{transition:none}.loading-dots span{animation:none}}
+
+
+/* v8: more deliberate, tactile button styling */
+button{ -webkit-tap-highlight-color: transparent; transition: transform .18s ease, box-shadow .18s ease, background-color .18s ease, border-color .18s ease, color .18s ease; }
+.primary-btn,.secondary-btn,.subtle-btn,.done-btn,.home-link,.tool-card,.count-button,.icon-btn{ position:relative; }
+.primary-btn{background:linear-gradient(180deg,#263d68 0%,#17294b 100%);border:1px solid #405783;color:#f5f7fc;box-shadow:0 5px 0 #0b1730,0 9px 17px rgba(2,8,22,.32),inset 0 1px 0 rgba(255,255,255,.16);text-shadow:0 1px 1px rgba(0,0,0,.2)}
+.secondary-btn{background:linear-gradient(180deg,#263858 0%,#1a2a47 100%);border:1px solid #405477;color:#e7edf8;box-shadow:0 4px 0 #101c32,0 7px 14px rgba(2,8,22,.25),inset 0 1px 0 rgba(255,255,255,.12)}
+.subtle-btn{background:linear-gradient(180deg,#263858 0%,#1a2a47 100%);border:1px solid #405477;color:#e7edf8;box-shadow:0 3px 0 #101c32,0 6px 12px rgba(2,8,22,.22),inset 0 1px 0 rgba(255,255,255,.12)}
+.home-link{background:linear-gradient(145deg,#1c2d4c 0%,#14223c 100%);border:1px solid #35496c;color:#eef2fb;box-shadow:0 5px 0 #0b1528,0 9px 18px rgba(1,7,20,.28),inset 0 1px 0 rgba(255,255,255,.09)}
+.home-link>span:first-child{background:linear-gradient(145deg,#34496e,#223655);color:#e0c783;box-shadow:inset 0 1px 2px rgba(255,255,255,.12),0 2px 5px rgba(0,0,0,.2)}
+.home-link small{color:#b9c6df}.home-link b{color:#d8bd7c}
+.tool-card{background:linear-gradient(145deg,#263b61 0%,#172846 100%);border:1px solid #405579;box-shadow:0 5px 0 #0b1730,0 9px 18px rgba(2,8,22,.3),inset 0 1px 0 rgba(255,255,255,.12)}
+.done-btn{background:linear-gradient(180deg,#2b4268,#1b2d4c);border:1px solid #425879;color:#e7edf8;box-shadow:0 2px 0 #101b30,0 4px 8px rgba(2,8,22,.2)}
+.count-button{background:radial-gradient(circle at 35% 25%,#344d78 0%,#1b2d50 62%,#14213c 100%);border-color:#d8bd7c;box-shadow:0 7px 0 #0b1529,0 13px 24px rgba(1,7,20,.4),inset 0 2px 5px rgba(255,255,255,.18);}
+.icon-btn{border-radius:12px;box-shadow:0 3px 9px rgba(1,7,20,.16)}
+.nav-item{border-radius:12px;padding:5px 7px;transition:background .18s ease,transform .18s ease,color .18s ease}
+.nav-item.active{background:linear-gradient(180deg,#293e64,#1a2b49);color:#f0d99e;box-shadow:0 3px 0 #0b162b,0 5px 12px rgba(2,8,22,.24),inset 0 1px 0 rgba(255,255,255,.12)}
+button:hover{filter:brightness(1.08)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(4,10,24,.7),0 2px 5px rgba(1,7,20,.2);filter:brightness(.98)}
+button:focus-visible{outline:2px solid #e4c982;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+
+/* v10: quieter, more minimal visual language */
+:root{--gold:#c9b77f;--line:#202d46}
+body{background:#0b1220}
+.topbar{background:#090f1c;border-bottom:1px solid #202b40}
+.next-card{background:#141f35;border:1px solid #263550;box-shadow:0 5px 14px rgba(0,0,0,.18)}
+.prayer-row,.dua-card,.tool-panel,.home-link{background:#121c30;border:1px solid #202e48;box-shadow:none}
+.prayer-row.current{background:#1b2232;border-color:#8c7950}
+.home-link{padding:13px 14px;border-radius:12px}
+.home-link>span:first-child{background:#1c2a43;color:#c9b77f;box-shadow:none}
+.tool-card{background:#17243b;border:1px solid #293a57;box-shadow:none;border-radius:13px}
+.primary-btn,.secondary-btn,.subtle-btn,.done-btn{background:#1b2942;border:1px solid #30415e;color:#e8edf7;box-shadow:none;text-shadow:none}
+.primary-btn{background:#c9b77f;color:#111827;border-color:#c9b77f}
+.secondary-btn,.subtle-btn{background:#17243b;color:#e5dfcd}
+.done-btn{background:#1a2940;color:#d7dfed}
+.count-button{background:#182640;border:5px solid #c9b77f;box-shadow:0 5px 12px rgba(0,0,0,.22)}
+.nav-item.active{background:#192640;color:#e3d2a2;box-shadow:none}
+.icon-btn{box-shadow:none}
+button:hover{filter:brightness(1.06)}
+.loading-screen{background:#0b1220}
+.loading-brand{font-size:28px;letter-spacing:0}
+.loading-crescent{font-size:38px}
+.loading-byline{letter-spacing:1px;color:#9eabc2}
+.loading-dots span{width:6px;height:6px}
+
+/* Dual-column Altrincham Mosque prayer timetable */
+.prayer-columns,.prayer-row{display:grid;grid-template-columns:minmax(62px,1fr) minmax(58px,.8fr) minmax(58px,.8fr) auto;align-items:center;gap:8px}
+.prayer-columns{padding:0 12px 10px;color:var(--muted);font-size:.62rem;letter-spacing:.09em;font-weight:700}
+.prayer-columns span:nth-child(2),.prayer-columns span:nth-child(3){text-align:center}
+.prayer-row{padding:13px 12px;border-bottom:1px solid var(--line)}
+.prayer-row .prayer-name{font-weight:650}
+.prayer-row .prayer-time,.prayer-jamaat{text-align:center;font-variant-numeric:tabular-nums;font-size:.9rem}
+.prayer-row .done-btn{white-space:nowrap;font-size:.68rem;padding:7px 9px}
+.time-fields{display:grid;gap:10px}
+.time-group{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;align-items:end;padding:11px 0;border-bottom:1px solid var(--line)}
+.time-group>strong{align-self:center;font-size:.9rem}
+.time-group label{font-size:.72rem;color:var(--muted)}
+.time-group input{display:block;width:100%;margin-top:5px}
+.page-note a,.sheet a{color:var(--gold,#c9ad70);text-decoration:none}
+@media(max-width:390px){.prayer-columns,.prayer-row{gap:5px;grid-template-columns:minmax(48px,1fr) 54px 54px auto}.prayer-row .done-btn{font-size:.6rem;padding:6px}.prayer-row .prayer-time,.prayer-jamaat{font-size:.78rem}}
+
+/* Animated circular Salah completion control */
+.prayer-row .prayer-check{width:30px;height:30px;min-width:30px;border-radius:50%;border:1.6px solid #73839c;background:transparent;color:#d7dfed;display:grid;place-items:center;padding:0;cursor:pointer;transition:background .22s ease,border-color .22s ease,transform .22s ease,box-shadow .22s ease}
+.prayer-row .prayer-check svg{width:17px;height:17px;overflow:visible}
+.prayer-row .prayer-check path{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .28s cubic-bezier(.2,.8,.2,1)}
+.prayer-row .prayer-check.is-checked{background:#b99b59;border-color:#b99b59;color:#111b2c;transform:scale(1.04);box-shadow:0 0 0 4px rgba(185,155,89,.13)}
+.prayer-row .prayer-check.is-checked path{stroke-dashoffset:0}
+.prayer-row .prayer-check:active{transform:scale(.9)}
+@media(prefers-reduced-motion:reduce){.prayer-row .prayer-check,.prayer-row .prayer-check path{transition:none}}
+
+/* Dual-calendar date row and more visible progress indicators */
+.date-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:9px 0 7px;color:#cbd5e1;font-size:12px;font-variant-numeric:tabular-nums}
+.date-row strong{font-weight:750}
+.date-row #gregorianDate{color:#cbd5e1;text-align:left}.date-row #islamicDate{text-align:right;color:#c9b77f}
+.progress-track{height:9px}
+.tracker-section .progress-track{height:9px}
+@media(max-width:360px){.date-row{font-size:10px;gap:6px}}
+
+
+/* 12-week Salah consistency heatmap */
+.heatmap-section{margin-top:26px}
+.heatmap-scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:thin}
+.heatmap-weekdays{display:grid;grid-template-rows:repeat(7,13px);gap:4px;align-content:start;padding:0;color:var(--muted);font-size:9px;min-width:26px}.heatmap-weekdays span{height:13px;line-height:13px}
+.heatmap-grid{display:flex;gap:4px;min-width:max-content}
+.heatmap-week{display:grid;grid-template-rows:repeat(7,13px);gap:4px}
+.heatmap-cell{width:13px;height:13px;border-radius:3px;background:#202e48;border:1px solid #2a3953}
+.heatmap-cell.level-1{background:#536044;border-color:#657451}
+.heatmap-cell.level-2{background:#7d8050;border-color:#8e905e}
+.heatmap-cell.level-3{background:#a28d54;border-color:#b39c60}
+.heatmap-cell.level-4{background:#c2a766;border-color:#d0b777}
+.heatmap-cell.level-5{background:#e0c77e;border-color:#ead493}
+.heatmap-cell.future{opacity:.22}
+.heatmap-legend{display:flex;align-items:center;justify-content:flex-end;gap:5px;color:var(--muted);font-size:10px;margin-top:5px}
+.heatmap-legend i{display:block;width:11px;height:11px;border-radius:3px;background:#202e48;border:1px solid #2a3953}
+.heatmap-legend .level-1{background:#536044}.heatmap-legend .level-2{background:#7d8050}.heatmap-legend .level-3{background:#a28d54}.heatmap-legend .level-4{background:#c2a766}.heatmap-legend .level-5{background:#e0c77e}
+
+/* Live Qibla compass motion */
+.compass{transition:transform .12s linear;will-change:transform}.needle{transform-origin:50% 50%;transition:transform .12s linear;will-change:transform}.kaaba-pointer{display:none}

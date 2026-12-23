@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b35">
+  <meta name="description" content="Your personal Islamic daily companion.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Deenify</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="loading-screen" id="loadingScreen" role="status" aria-label="Loading Deenify">
+    <div class="loading-brand"><span class="loading-crescent">☾</span><span>Deenify</span></div>
+    <div class="loading-byline">by Yusuf Mustafa</div>
+    <div class="loading-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <p>Preparing your day</p>
+  </div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">☾</span><span>Deenify</span></div>
+    <button class="icon-btn" id="settingsOpen" aria-label="Settings">⚙</button>
+  </header>
+
+  <main class="app-main">
+    <section class="page active" id="page-home" aria-labelledby="homeTitle">
+      <div class="greeting"><p class="eyebrow">YOUR DAILY COMPANION</p><h1 id="homeTitle">Assalamu Alaikum</h1><div class="date-row"><strong id="gregorianDate"></strong><strong id="islamicDate"></strong></div><p class="muted">May Allah place barakah in your day.</p></div>
+      <section class="next-card"><div class="card-topline"><span>NEXT SALAH</span><span class="live-dot"></span></div><div class="next-row"><div><h2 id="nextPrayer">Set your timetable</h2><p id="nextHint">Add your local mosque times in Settings.</p></div><div class="next-time" id="nextTime">--:--</div></div><div class="progress-track"><div id="nextProgress"></div></div><p class="small muted" id="countdown">Prayer times are not configured yet.</p></section>
+      <section class="section tracker-section"><div class="section-heading"><h2>Daily progress</h2><span class="small muted" id="progressText">0 / 5</span></div><div class="progress-track"><div id="dailyProgress"></div></div><p class="small muted">Mark each Salah as prayed from your Salah page.</p></section>
+      <section class="home-links"><button class="home-link" data-view="salah"><span>◷</span><span><strong>Salah timetable</strong><small>View today's prayer times</small></span><b>›</b></button><button class="home-link" data-view="dua"><span>✦</span><span><strong>Dua of the Day</strong><small>Arabic, transliteration and meaning</small></span><b>›</b></button><button class="home-link" data-view="tasbeeh"><span>◉</span><span><strong>Tasbeeh</strong><small>Keep track of your dhikr</small></span><b>›</b></button><button class="home-link" data-view="qibla"><span>⌖</span><span><strong>Qibla</strong><small>Find the direction of the Kaaba</small></span><b>›</b></button></section>
+    </section>
+
+    <section class="page" id="page-salah" aria-labelledby="salahTitle"><div class="page-heading"><p class="eyebrow">YOUR DAILY PRAYERS</p><h1 id="salahTitle">Salah</h1><p class="muted" id="prayerDate"></p></div><div class="section prayer-page-section"><div class="prayer-columns"><span>PRAYER</span><span>BEGINS</span><span>JAMA'AH</span></div><div class="prayer-list" id="prayerList"></div></div>
+      <section class="section heatmap-section" aria-labelledby="heatmapTitle">
+        <div class="section-heading"><div><h2 id="heatmapTitle">Prayer consistency</h2><p class="small muted">Your last 12 weeks</p></div><span class="small muted" id="heatmapTotal">0 / 5 today</span></div>
+        <div class="heatmap-scroll"><div class="heatmap-weekdays" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div><div class="heatmap-grid" id="prayerHeatmap" role="group" aria-label="Daily prayers completed over the last 12 weeks"></div></div>
+        <div class="heatmap-legend"><span>Less</span><i class="level-0"></i><i class="level-1"></i><i class="level-2"></i><i class="level-3"></i><i class="level-4"></i><i class="level-5"></i><span>More</span></div>
+        <p class="tiny muted">Each square shows how many of the five daily prayers you marked as prayed. Only recorded days are shown.</p>
+      </section>
+      <p class="page-note">Timetable source: <a href="https://www.altrinchammosque.org/" target="_blank" rel="noopener">Altrincham Mosque official website</a>. Times are saved on this device; check the mosque's latest published timetable when updating them.</p><button class="primary-btn full page-action" id="openSettingsFromSalah">Set prayer times</button></section>
+
+    <section class="page" id="page-dua" aria-labelledby="duaTitle"><div class="page-heading"><p class="eyebrow">A MOMENT OF REMEMBRANCE</p><h1 id="duaTitle">Dua of the Day</h1><p class="muted">Read, reflect and learn.</p></div><article class="dua-card dua-page-card"><div class="card-topline"><span>DAILY DU'A</span><span>✦</span></div><p class="arabic" id="duaArabic" lang="ar" dir="rtl"></p><p class="dua-label">TRANSLITERATION</p><p class="dua-transliteration" id="duaTransliteration" lang="en"></p><p class="dua-label">MEANING</p><h3 id="duaTranslation"></h3><p class="small muted" id="duaReference"></p><div class="dua-actions"><button class="subtle-btn" id="nextDua">Another dua ↗</button><button class="subtle-btn" id="copyDua">Copy</button></div></article></section>
+
+    <section class="page" id="page-tasbeeh" aria-labelledby="tasbeehTitle"><div class="page-heading"><p class="eyebrow">REMEMBER ALLAH</p><h1 id="tasbeehTitle">Tasbeeh</h1><p class="muted">A simple counter for your dhikr.</p></div><div class="tool-panel centered"><select id="dhikrSelect" aria-label="Choose dhikr"><option>SubhanAllah</option><option>Alhamdulillah</option><option>Allahu Akbar</option><option>Astaghfirullah</option><option>La ilaha illa Allah</option></select><div class="counter" id="counter">0</div><p class="muted small">Tap the circle to count</p><button class="count-button" id="countButton" aria-label="Increment tasbeeh counter">＋</button><div class="counter-actions"><button class="secondary-btn" id="resetCounter">Reset</button><button class="secondary-btn" id="minusCounter">− 1</button></div></div></section>
+
+    <section class="page" id="page-qibla" aria-labelledby="qiblaTitle"><div class="page-heading"><p class="eyebrow">DIRECTION OF THE KAABA</p><h1 id="qiblaTitle">Qibla</h1><p class="muted">Find the direction from your location.</p></div><div class="tool-panel centered"><div class="compass-wrap"><div class="compass" id="compass"><span class="north">N</span><span class="east">E</span><span class="south">S</span><span class="west">W</span><div class="needle" id="needle"><i></i><b></b></div><div class="kaaba-pointer">◆</div></div></div><h3 id="qiblaDegrees">Find your direction</h3><p class="small muted" id="qiblaStatus">Allow location access and hold your iPhone flat. Compass accuracy can vary near metal or magnets.</p><button class="primary-btn full" id="findQibla">Find Qibla direction</button></div></section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation"><button class="nav-item active" data-view="home"><span>⌂</span><small>Home</small></button><button class="nav-item" data-view="salah"><span>◷</span><small>Salah</small></button><button class="nav-item" data-view="dua"><span>✦</span><small>Dua</small></button><button class="nav-item" data-view="tasbeeh"><span>◉</span><small>Tasbeeh</small></button><button class="nav-item" data-view="qibla"><span>⌖</span><small>Qibla</small></button></nav>
+
+  <section class="overlay hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="sheet">
+      <div class="sheet-head"><div><p class="eyebrow">PERSONALISE DEENIFY</p><h2 id="settingsTitle">Settings</h2></div><button class="icon-btn" id="settingsClose">✕</button></div>
+      <label>Your name<input id="userNameInput" type="text" maxlength="40" placeholder="Enter your name" autocomplete="given-name"></label>
+      <button class="primary-btn full" id="saveName">Save name</button>
+      <label>Location<input id="locationInput" value="Manchester, United Kingdom"></label>
+      <p class="small muted">Prayer timetable: Altrincham Mosque, Grove Lane. Enter both the prayer beginning time and Jama'ah time from the mosque's current published timetable. Sunrise has no Jama'ah time.</p>
+      <p class="small"><a href="https://www.altrinchammosque.org/" target="_blank" rel="noopener">Open Altrincham Mosque timetable ↗</a></p>
+      <div class="time-fields" id="timeFields"></div>
+      <button class="primary-btn full" id="saveTimes">Save prayer times</button>
+      <button class="secondary-btn full" id="clearTimes">Clear timetable</button>
+      <p class="tiny muted">Times are entered manually to avoid showing outdated or incorrect prayer times. Check the official mosque timetable regularly.</p>
+      <hr>
+      <button class="secondary-btn full" id="installHelp">How to add Deenify to iPhone</button>
+    </div>
+  </section>
+
+
+
+
+
+  <section class="overlay hidden" id="installModal" role="dialog" aria-modal="true">
+    <div class="sheet"><div class="sheet-head"><h2>Add to iPhone</h2><button class="icon-btn close-view">✕</button></div>
+      <ol class="install-steps"><li>Publish the folder to a free HTTPS host such as GitHub Pages.</li><li>Open its website in Safari on your iPhone.</li><li>Tap the Share button.</li><li>Choose <strong>Add to Home Screen</strong>, then tap Add.</li></ol>
+      <p class="small muted">The app must be hosted on HTTPS for installation and location features. This project folder alone is not yet published online.</p>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
