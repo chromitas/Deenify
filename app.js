@@ -72,27 +72,51 @@ async function findQibla(){
  if(!navigator.geolocation){$("qiblaStatus").textContent="Location is not supported by this browser.";return}
  // iOS requires motion permission to be requested directly from a user tap.
  if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
-  try{const permission=await DeviceOrientationEvent.requestPermission();if(permission!=="granted"){$("qiblaStatus").textContent="Motion access was not allowed. Enable Motion & Orientation Access in Safari settings and try again.";}}
-  catch{$("qiblaStatus").textContent="Motion access could not be requested. Check your browser permissions.";}
+  try{const permission=await DeviceOrientationEvent.requestPermission();if(permission!=="granted"){$("qiblaStatus").textContent="Motion access was not allowed. Enable Motion & Orientation Access in Safari settings and try again.";return}}
+  catch{$("qiblaStatus").textContent="Motion access could not be requested. Check your browser permissions.";return}
  }
  if(!orientationListening){window.addEventListener("deviceorientation",onOrientation,true);window.addEventListener("deviceorientationabsolute",onOrientation,true);orientationListening=true}
  $("qiblaStatus").textContent="Getting your location and compass direction…";
- navigator.geolocation.getCurrentPosition(pos=>{qiblaBearing=bearingToKaaba(pos.coords.latitude,pos.coords.longitude);$("qiblaDegrees").textContent=`${Math.round(qiblaBearing)}° from true north`;$("qiblaStatus").textContent=heading==null?"Qibla direction found. Move your device gently in a figure-eight if the compass needs calibrating.":"Live compass active — turn your device to follow the Qibla direction.";updateCompass()},()=>{$("qiblaStatus").textContent="Location permission was unavailable. Allow location access in your browser settings and try again."},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})
+ $("qiblaGuidance").textContent="";
+ navigator.geolocation.getCurrentPosition(pos=>{qiblaBearing=bearingToKaaba(pos.coords.latitude,pos.coords.longitude);$("qiblaDegrees").textContent=`${Math.round(qiblaBearing)}° from true north`;$("qiblaStatus").textContent="GPS location found. Hold your iPhone flat for the compass.";updateCompass()},()=>{$("qiblaStatus").textContent="Location permission was unavailable. Allow location access in your browser settings and try again."},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})
 }
+let compassFrame=null,lastCompassFrame=0,lastGuidanceUpdate=0;
 function onOrientation(e){
  let h=null;
  if(typeof e.webkitCompassHeading==="number")h=e.webkitCompassHeading;
  else if(e.absolute&&typeof e.alpha==="number")h=(360-e.alpha+(screen.orientation?.angle||0))%360;
  if(h==null||!Number.isFinite(h))return;
  heading=(h+360)%360;
- // Circular low-pass filtering prevents noisy sensor readings from making the dial jitter,
- // including when the heading crosses north (359° → 0°).
  if(smoothedHeading==null)smoothedHeading=heading;
- else{let delta=((heading-smoothedHeading+540)%360)-180;smoothedHeading=(smoothedHeading+delta*0.16+360)%360;}
- $("qiblaStatus").textContent="Live compass active — turn your device gently to follow the Qibla direction.";
- updateCompass();
+ if(compassFrame==null){lastCompassFrame=0;compassFrame=requestAnimationFrame(animateCompass)}
 }
-function updateCompass(){if(qiblaBearing==null)return;const dialRotation=smoothedHeading==null?0:-smoothedHeading;$("compass").style.transform=`rotate(${dialRotation}deg)`;$("needle").style.transform=`rotate(${qiblaBearing}deg)`}
+function animateCompass(timestamp){
+ if(heading!=null){
+  if(!lastCompassFrame)lastCompassFrame=timestamp;
+  const dt=Math.min(50,timestamp-lastCompassFrame);lastCompassFrame=timestamp;
+  // Stronger, time-based circular filtering damps sensor jitter while retaining responsive turns.
+  const delta=((heading-smoothedHeading+540)%360)-180;
+  const blend=1-Math.exp(-dt/260);
+  smoothedHeading=(smoothedHeading+delta*blend+360)%360;
+  updateCompass();
+  if(Math.abs(delta)>0.025){compassFrame=requestAnimationFrame(animateCompass);return;}
+ }
+ compassFrame=null;lastCompassFrame=0;
+}
+function updateCompass(){
+ if(qiblaBearing==null)return;
+ const dialRotation=smoothedHeading==null?0:-smoothedHeading;
+ $("compass").style.transform=`rotate(${dialRotation}deg)`;
+ $("needle").style.transform=`rotate(${qiblaBearing}deg)`;
+ const guidance=$("qiblaGuidance");
+ if(!guidance)return;
+ if(smoothedHeading==null){guidance.textContent="Waiting for compass signal…";return;}
+ const difference=((qiblaBearing-smoothedHeading+540)%360)-180;
+ if(Math.abs(difference)<=7){guidance.textContent="You are facing Makkah";guidance.classList.add("is-correct");}
+ else if(difference>0){guidance.textContent="Turn right";guidance.classList.remove("is-correct");}
+ else{guidance.textContent="Turn left";guidance.classList.remove("is-correct");}
+}
+
 
 function init(){ renderGreeting();renderDates();initTimeFields();renderPrayerList();renderProgress();showDua();updateCounter();$("settingsOpen").onclick=()=>{initTimeFields();$("userNameInput").value=userName;open("settingsModal")};$("saveName").onclick=()=>{userName=$("userNameInput").value.trim();set("deenify-name",userName);renderGreeting();toast(userName?"Name saved":"Name cleared")};$("settingsClose").onclick=closeAll;$("saveTimes").onclick=saveTimes;$("clearTimes").onclick=()=>{times={};set("deenify-times",times);initTimeFields();renderPrayerList();toast("Timetable cleared.")};$("openSettingsFromSalah").onclick=()=>{initTimeFields();open("settingsModal")};$("nextDua").onclick=()=>{duaIndex++;showDua()};$("copyDua").onclick=async()=>{const d=duas[duaIndex%duas.length];try{await navigator.clipboard.writeText(`${d.a}\n${d.l}\n${d.t}\n${d.r}`);toast("Dua copied")}catch{toast("Copy is not available here")}};$("countButton").onclick=()=>{count++;updateCounter()};$("resetCounter").onclick=()=>{count=0;updateCounter()};$("minusCounter").onclick=()=>{count=Math.max(0,count-1);updateCounter()};$("findQibla").onclick=findQibla;$("installHelp").onclick=()=>open("installModal");$$("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));$$(".close-view").forEach(b=>b.onclick=closeAll);$$(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)closeAll()}));if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});setInterval(renderNextPrayer,1000);const loader=$("loadingScreen");window.addEventListener("load",()=>setTimeout(()=>loader.classList.add("is-hidden"),2300));setTimeout(()=>loader.classList.add("is-hidden"),3500)}
 init();

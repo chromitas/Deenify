@@ -23,3 +23,6 @@ Version 1.16: improved Gregorian date contrast, removed the duplicated AH suffix
 
 
 Version v1.17 adds a 12-week Salah consistency heatmap in the Salah section. Each day is shaded according to the number of the five daily prayers marked as prayed (0–5). The heatmap uses the locally saved prayer-tracking history on this device.
+
+
+Deenify v1.22: smoother Qibla compass animation using time-based circular interpolation and animation-frame rendering.

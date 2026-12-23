@@ -187,4 +187,22 @@ button:hover{filter:brightness(1.06)}
 .heatmap-legend .level-1{background:#536044}.heatmap-legend .level-2{background:#7d8050}.heatmap-legend .level-3{background:#a28d54}.heatmap-legend .level-4{background:#c2a766}.heatmap-legend .level-5{background:#e0c77e}
 
 /* Live Qibla compass motion */
-.compass{transition:transform .18s ease-out;will-change:transform}.needle{transform-origin:50% 50%;transition:transform .18s ease-out;will-change:transform}.kaaba-pointer{display:none}
+.compass{transition:none!important;will-change:transform}.needle{transform-origin:50% 50%;transition:none!important;will-change:transform}.kaaba-pointer{display:none}
+
+
+/* Deenify v1.21 — minimal Qibla compass */
+#page-qibla .compass-wrap{padding:18px 0 24px}
+#page-qibla .compass{width:250px;height:250px;border:0;border-radius:50%;background:#000;box-shadow:none;position:relative;transform-origin:50% 50%;}
+#page-qibla .compass .needle{position:absolute;inset:0;display:block;transform-origin:50% 50%;}
+#page-qibla .compass .needle i{position:absolute;left:50%;top:50%;width:30px;height:112px;border:0;background:#fff;clip-path:polygon(50% 0,100% 29%,65% 29%,65% 100%,35% 100%,35% 29%,0 29%);transform:translate(-50%,-50%);}
+#page-qibla .compass .needle b,#page-qibla .compass .kaaba-pointer{display:none}
+
+
+/* Deenify v1.23 — teardrop Qibla pointer and live turn guidance */
+#page-qibla .compass .needle i{
+ position:absolute;left:50%;top:50%;width:62px;height:168px;border:0;background:#fff;
+ clip-path:polygon(50% 0%,59% 7%,96% 78%,100% 86%,98% 92%,93% 97%,84% 100%,16% 100%,7% 97%,2% 92%,0% 86%,4% 78%,41% 7%);
+ transform:translate(-50%,-50%);
+}
+.qibla-guidance{min-height:27px;margin:9px 0 2px;font-size:17px;font-weight:700;letter-spacing:.1px;color:#e3d5ae}
+.qibla-guidance.is-correct{color:#9bc7a5}
