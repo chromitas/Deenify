@@ -187,4 +187,4 @@ button:hover{filter:brightness(1.06)}
 .heatmap-legend .level-1{background:#536044}.heatmap-legend .level-2{background:#7d8050}.heatmap-legend .level-3{background:#a28d54}.heatmap-legend .level-4{background:#c2a766}.heatmap-legend .level-5{background:#e0c77e}
 
 /* Live Qibla compass motion */
-.compass{transition:transform .12s linear;will-change:transform}.needle{transform-origin:50% 50%;transition:transform .12s linear;will-change:transform}.kaaba-pointer{display:none}
+.compass{transition:transform .18s ease-out;will-change:transform}.needle{transform-origin:50% 50%;transition:transform .18s ease-out;will-change:transform}.kaaba-pointer{display:none}

@@ -13,7 +13,7 @@ const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return
 // starting set only; future dates must be checked against the mosque publication.
 const MOSQUE_TIMETABLE_DATE="2026-12-23";
 const MOSQUE_TIMETABLE_2026_12_23={fajr:"06:45",jamaat_fajr:"07:15",sunrise:"08:24",dhuhr:"12:09",jamaat_dhuhr:"13:15",asr:"13:39",jamaat_asr:"13:44",maghrib:"15:54",jamaat_maghrib:"15:54",isha:"17:09",jamaat_isha:"20:00"};
-let userName=get("deenify-name",""),times=get("deenify-times",null),prayed=get("deenify-prayed",{}),count=get("deenify-count",0),duaIndex=Math.floor(Date.now()/86400000)%duas.length,qiblaBearing=null,heading=null,orientationListening=false;
+let userName=get("deenify-name",""),times=get("deenify-times",null),prayed=get("deenify-prayed",{}),count=get("deenify-count",0),duaIndex=Math.floor(Date.now()/86400000)%duas.length,qiblaBearing=null,heading=null,smoothedHeading=null,orientationListening=false;
 if(!times || !Object.keys(times).length){times={...MOSQUE_TIMETABLE_2026_12_23};set("deenify-times",times);set("deenify-times-date",MOSQUE_TIMETABLE_DATE)}
 function todayKey(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
 function toast(msg){const el=$("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
@@ -79,8 +79,20 @@ async function findQibla(){
  $("qiblaStatus").textContent="Getting your location and compass direction…";
  navigator.geolocation.getCurrentPosition(pos=>{qiblaBearing=bearingToKaaba(pos.coords.latitude,pos.coords.longitude);$("qiblaDegrees").textContent=`${Math.round(qiblaBearing)}° from true north`;$("qiblaStatus").textContent=heading==null?"Qibla direction found. Move your device gently in a figure-eight if the compass needs calibrating.":"Live compass active — turn your device to follow the Qibla direction.";updateCompass()},()=>{$("qiblaStatus").textContent="Location permission was unavailable. Allow location access in your browser settings and try again."},{enableHighAccuracy:true,timeout:15000,maximumAge:60000})
 }
-function onOrientation(e){let h=null;if(typeof e.webkitCompassHeading==="number")h=e.webkitCompassHeading;else if(e.absolute&&typeof e.alpha==="number")h=(360-e.alpha+(screen.orientation?.angle||0))%360;if(h!=null&&Number.isFinite(h)){heading=(h+360)%360;$("qiblaStatus").textContent="Live compass active — turn your device to follow the Qibla direction.";updateCompass()}}
-function updateCompass(){if(qiblaBearing==null)return;const dialRotation=heading==null?0:-heading;$("compass").style.transform=`rotate(${dialRotation}deg)`;$("needle").style.transform=`rotate(${qiblaBearing}deg)`}
+function onOrientation(e){
+ let h=null;
+ if(typeof e.webkitCompassHeading==="number")h=e.webkitCompassHeading;
+ else if(e.absolute&&typeof e.alpha==="number")h=(360-e.alpha+(screen.orientation?.angle||0))%360;
+ if(h==null||!Number.isFinite(h))return;
+ heading=(h+360)%360;
+ // Circular low-pass filtering prevents noisy sensor readings from making the dial jitter,
+ // including when the heading crosses north (359° → 0°).
+ if(smoothedHeading==null)smoothedHeading=heading;
+ else{let delta=((heading-smoothedHeading+540)%360)-180;smoothedHeading=(smoothedHeading+delta*0.16+360)%360;}
+ $("qiblaStatus").textContent="Live compass active — turn your device gently to follow the Qibla direction.";
+ updateCompass();
+}
+function updateCompass(){if(qiblaBearing==null)return;const dialRotation=smoothedHeading==null?0:-smoothedHeading;$("compass").style.transform=`rotate(${dialRotation}deg)`;$("needle").style.transform=`rotate(${qiblaBearing}deg)`}
 
 function init(){ renderGreeting();renderDates();initTimeFields();renderPrayerList();renderProgress();showDua();updateCounter();$("settingsOpen").onclick=()=>{initTimeFields();$("userNameInput").value=userName;open("settingsModal")};$("saveName").onclick=()=>{userName=$("userNameInput").value.trim();set("deenify-name",userName);renderGreeting();toast(userName?"Name saved":"Name cleared")};$("settingsClose").onclick=closeAll;$("saveTimes").onclick=saveTimes;$("clearTimes").onclick=()=>{times={};set("deenify-times",times);initTimeFields();renderPrayerList();toast("Timetable cleared.")};$("openSettingsFromSalah").onclick=()=>{initTimeFields();open("settingsModal")};$("nextDua").onclick=()=>{duaIndex++;showDua()};$("copyDua").onclick=async()=>{const d=duas[duaIndex%duas.length];try{await navigator.clipboard.writeText(`${d.a}\n${d.l}\n${d.t}\n${d.r}`);toast("Dua copied")}catch{toast("Copy is not available here")}};$("countButton").onclick=()=>{count++;updateCounter()};$("resetCounter").onclick=()=>{count=0;updateCounter()};$("minusCounter").onclick=()=>{count=Math.max(0,count-1);updateCounter()};$("findQibla").onclick=findQibla;$("installHelp").onclick=()=>open("installModal");$$("[data-view]").forEach(b=>b.addEventListener("click",()=>setView(b.dataset.view)));$$(".close-view").forEach(b=>b.onclick=closeAll);$$(".overlay").forEach(o=>o.addEventListener("click",e=>{if(e.target===o)closeAll()}));if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});setInterval(renderNextPrayer,1000);const loader=$("loadingScreen");window.addEventListener("load",()=>setTimeout(()=>loader.classList.add("is-hidden"),2300));setTimeout(()=>loader.classList.add("is-hidden"),3500)}
 init();
